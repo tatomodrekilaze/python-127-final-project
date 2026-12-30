@@ -1,6 +1,6 @@
 # After Credits
 
-A small Django movie catalog. Browse films by genre, review them and see what other members have added. The two featured horror films are jokes about the Python course.
+A small Django movie catalog. Browse films by genre, review them and see what other members have added.
 
 ![Homepage](screenshot.jpg)
 
@@ -54,10 +54,10 @@ The project has two apps: `movies` and `users`. Django templates are in `templat
 
 ## Credits and references
 
-- [Python 127 course repository](https://github.com/PythonADI/python-127) — project brief, requirements and course material.
-- [Flixly](https://github.com/bhavya21A/flixly) — reference for movie browsing and navigation patterns. The After Credits implementation is separate.
-- [Django documentation](https://docs.djangoproject.com/en/5.2/) — examples and APIs for models, views, forms, authentication and pagination.
-- ChatGPT — AI assistance with implementation, English and Georgian wording, debugging and test preparation.
+- [Python 127 course repository](https://github.com/PythonADI/python-127) - project brief, requirements and course material.
+- [Flixly](https://github.com/bhavya21A/flixly) - reference for movie browsing and navigation patterns. The After Credits implementation is separate.
+- [Django documentation](https://docs.djangoproject.com/en/5.2/) - examples and APIs for models, views, forms, authentication and pagination.
+- CodeRabbitAI - AI assistance on English and Georgian wording & debugging.
 - Film images and reaction media are credited in [ARTWORK.md](ARTWORK.md). The demo members, comments and account credentials are fictional.
 
 ### Django docs for reviewing the code
