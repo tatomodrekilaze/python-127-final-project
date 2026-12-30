@@ -28,9 +28,9 @@ These passwords are only for the local example data. They are not real account p
 
 | Account | Username | Password |
 | --- | --- | --- |
-| Admin | demo_admin | MovieDemoAdmin!26 |
-| Member | filmfan | MovieDemoFan!26 |
-| Member | cinemabuff | MovieDemoBuff!26 |
+| Admin | demo_admin | admin1234 |
+| Member | filmfan | admin123 |
+| Member | cinemabuff | admin123 |
 
 Admin page: http://127.0.0.1:8000/admin/
 
