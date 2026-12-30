@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Access denied | After Credits{% endblock %}
+{% block content %}
+<div class="form-page">
+    <h1>Access denied</h1>
+    <p>You can only edit or delete the films you added.</p>
+    <div class="actions"><a class="button" href="{% url 'home' %}">Back to films</a></div>
+</div>
+{% endblock %}

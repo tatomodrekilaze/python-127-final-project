@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}After Credits{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a class="brand" href="{% url 'home' %}">AFTER<span>CREDITS</span></a>
+            <div class="nav-primary">
+                <a class="nav-home{% if request.resolver_match.url_name == 'home' and not query %} current{% endif %}" href="{% url 'home' %}">Home</a>
+                <a class="nav-home{% if request.resolver_match.url_name == 'movie_detail' or request.resolver_match.url_name == 'genre' or query %} current{% endif %}" href="{% url 'home' %}#films">Films</a>
+            </div>
+            <div class="nav-tools">
+                <form class="search" method="get" action="{% url 'home' %}">
+                    <button type="submit" class="search-submit" aria-label="Search films"><span class="search-icon" aria-hidden="true"></span></button>
+                    <label class="sr-only" for="q">Search films</label>
+                    <input id="q" type="search" name="q" value="{{ query }}" placeholder="Search">
+                </form>
+                <button type="button" class="language" data-language>ქა<span>|</span>EN</button>
+                <div class="nav-links">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'movie_create' %}">Add film</a>
+                        <a href="{% url 'profile' user.username %}">{{ user.username }}</a>
+                        {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button class="plain" type="submit">Log out</button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}">Sign in</a>
+                        <a href="{% url 'register' %}" class="join">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+        <p class="lang-toast" id="lang-toast" role="status" hidden>სორი ბროსკი ამის ლექცია ჯერ არ ჩამტარებია რომ გამეკეთებინა</p>
+    </header>
+    <main>
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">After Credits &copy; 2026</footer>
+</body>
+</html>
+

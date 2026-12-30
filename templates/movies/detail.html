@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% load review_tags %}
+
+{% block title %}{{ movie.title }} - After Credits{% endblock %}
+
+{% block content %}
+<div class="film-detail-layout">
+<section class="hero detail-hero">
+    {% if movie.cover %}<img class="hero-art" src="{% static movie.cover %}" alt="">{% endif %}
+    <div class="hero-info">
+        <a class="return" href="{% url 'home' %}">&lsaquo; Browse</a>
+        <p class="hero-genre"><a href="{% url 'genre' movie.genre.pk %}">{{ movie.genre }}</a> &middot; {{ movie.release_year }}</p>
+        <h1>{{ movie.title }}</h1>
+        <p class="hero-meta">{{ movie.director_label }} {{ movie.director }} <span>&middot;</span> {{ movie.runtime }} min{% if movie.title == "The Sopranos" %} / episode{% endif %}</p>
+        {% with rating=movie.average_rating %}
+            <p class="detail-score">{% if rating %}&#9733; {{ rating|floatformat:1 }}/5{% else %}Not rated{% endif %} <span>{{ reviews.count }} review{{ reviews.count|pluralize }}</span></p>
+        {% endwith %}
+        <p class="hero-description">{{ movie.description|linebreaksbr }}</p>
+        <p class="small-text">Added by <a href="{% url 'profile' movie.author.username %}">{{ movie.author }}</a> &middot; {{ movie.likes.count }} like{{ movie.likes.count|pluralize }}</p>
+        <div class="actions">
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'toggle_like' movie.pk %}">
+                    {% csrf_token %}
+                    <button class="button" type="submit">{% if liked %}Unlike{% else %}Like{% endif %}</button>
+                </form>
+            {% else %}
+                <a class="button" href="{% url 'login' %}?next={{ request.path|urlencode }}">Sign in to like</a>
+            {% endif %}
+            {% if user == movie.author %}
+                <a href="{% url 'movie_edit' movie.pk %}">Edit</a>
+                <a class="delete" href="{% url 'movie_delete' movie.pk %}">Delete</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="reviews" id="reviews">
+    <div class="reviews-heading"><h2>Reviews <span class="comment-count">{{ reviews.count }}</span></h2></div>
+    {% for review in reviews %}
+        {% include "movies/comment.html" with comment=review %}
+    {% empty %}
+        <p class="empty">No reviews yet.</p>
+    {% endfor %}
+    {% if user.is_authenticated %}
+        <form method="post" class="review-form">
+            <h3>Write a review</h3>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="button">Post review</button>
+        </form>
+    {% else %}
+        <p class="sign-in"><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Sign in</a> to write a review.</p>
+    {% endif %}
+</section>
+</div>
+{% endblock %}
+

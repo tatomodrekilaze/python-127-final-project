@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Delete film | After Credits{% endblock %}
+
+{% block content %}
+    <div class="form-page">
+        <h1>Delete {{ movie.title }}?</h1>
+        <p>The film and its reviews will be removed.</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="actions">
+                <button class="button danger" type="submit">Delete film</button>
+                <a href="{% url 'movie_detail' movie.pk %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

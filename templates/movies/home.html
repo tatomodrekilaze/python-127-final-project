@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}After Credits{% endblock %}
+
+{% block content %}
+{% if headlines %}
+    <section class="headlines" aria-label="Featured films">
+        {% for movie in headlines %}
+            <a class="headline" href="{% url 'movie_detail' movie.pk %}">
+                {% if movie.cover %}
+                    <img src="{% static movie.cover %}" alt="">
+                {% endif %}
+                <div class="headline-copy">
+                    <p>{{ movie.genre }} &middot; {{ movie.release_year }}</p>
+                    <h1 lang="ka">{{ movie.title }}</h1>
+                    <p class="headline-meta">Directed by {{ movie.director }} &middot; {{ movie.runtime }} min
+                        {% with rating=movie.average_rating %}{% if rating %}&middot; &#9733; {{ rating|floatformat:1 }}{% endif %}{% endwith %}
+                    </p>
+                    <p class="headline-description" lang="ka">{{ movie.description }}</p>
+                    <span class="headline-link">Film details &rarr;</span>
+                </div>
+            </a>
+        {% endfor %}
+    </section>
+{% endif %}
+
+<div class="catalog{% if headlines %} has-hero{% endif %}" id="films">
+    <nav class="genres" aria-label="Genres">
+        <a href="{% url 'home' %}{% if query %}?q={{ query|urlencode }}{% endif %}" {% if not active_genre %}class="selected"{% endif %}>All films</a>
+        {% for genre in genres %}
+            <a href="{% url 'genre' genre.pk %}{% if query %}?q={{ query|urlencode }}{% endif %}" {% if active_genre == genre %}class="selected"{% endif %}>{{ genre.name }}</a>
+        {% endfor %}
+    </nav>
+    <section class="shelf">
+        <div class="shelf-heading">
+            <h2>{% if query %}Search results{% elif active_genre %}{{ active_genre.name }}{% elif headlines %}Recently added{% else %}Films{% endif %}</h2>
+            <div class="shelf-controls">
+                <button type="button" data-scroll="-1" aria-label="Previous films">&lsaquo;</button>
+                <button type="button" data-scroll="1" aria-label="Next films">&rsaquo;</button>
+            </div>
+        </div>
+        <div class="film-row">
+            {% for movie in first_films %}
+                {% include "movies/tile.html" with movie=movie %}
+            {% empty %}
+                <p class="empty">No films found.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% if more_films %}
+        <section class="shelf">
+            <div class="shelf-heading">
+                <h2>More films</h2>
+                <div class="shelf-controls">
+                    <button type="button" data-scroll="-1" aria-label="Previous films">&lsaquo;</button>
+                    <button type="button" data-scroll="1" aria-label="Next films">&rsaquo;</button>
+                </div>
+            </div>
+            <div class="film-row">
+                {% for movie in more_films %}
+                    {% include "movies/tile.html" with movie=movie %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if page.has_other_pages %}
+        <div class="pages">
+            {% if page.has_previous %}
+                <a href="{% if active_genre %}{% url 'genre' active_genre.pk %}{% else %}{% url 'home' %}{% endif %}?q={{ query|urlencode }}&page={{ page.previous_page_number }}">&lsaquo; Previous</a>
+            {% endif %}
+            <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+            {% if page.has_next %}
+                <a href="{% if active_genre %}{% url 'genre' active_genre.pk %}{% else %}{% url 'home' %}{% endif %}?q={{ query|urlencode }}&page={{ page.next_page_number }}">Next &rsaquo;</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+

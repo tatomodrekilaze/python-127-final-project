@@ -1,0 +1,13 @@
+{% load static %}
+<a class="film" href="{% url 'movie_detail' movie.pk %}">
+    <div class="still">
+        {% if movie.cover %}
+            <img src="{% static movie.cover %}" alt="" loading="lazy">
+        {% endif %}
+        <div class="film-label">
+            <strong>{{ movie.title }}</strong>
+            <span>{{ movie.release_year }} &middot; {{ movie.genre }}</span>
+        </div>
+    </div>
+</a>
+

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} | After Credits{% endblock %}
+
+{% block content %}
+    <div class="form-page">
+        <h1>{{ heading }}</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="actions">
+                <button class="button" type="submit">Save film</button>
+                {% if movie %}
+                    <a href="{% url 'movie_detail' movie.pk %}">Cancel</a>
+                {% else %}
+                    <a href="{% url 'home' %}">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+{% endblock %}

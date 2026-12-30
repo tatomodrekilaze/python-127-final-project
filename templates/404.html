@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Not found | After Credits{% endblock %}
+{% block content %}
+<div class="form-page">
+    <h1>Page not found</h1>
+    <p>This page or film doesn't exist.</p>
+    <div class="actions"><a class="button" href="{% url 'home' %}">Back to films</a></div>
+</div>
+{% endblock %}

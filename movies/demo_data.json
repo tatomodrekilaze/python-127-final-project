@@ -1,0 +1,563 @@
+{
+  "accounts": [
+    {
+      "username": "demo_admin",
+      "password": "MovieDemoAdmin!26",
+      "admin": true
+    },
+    {
+      "username": "filmfan",
+      "password": "MovieDemoFan!26",
+      "admin": false
+    },
+    {
+      "username": "cinemabuff",
+      "password": "MovieDemoBuff!26",
+      "admin": false
+    },
+    {
+      "username": "nika",
+      "password": "MovieDemoNika!26",
+      "admin": false
+    },
+    {
+      "username": "saba",
+      "password": "MovieDemoSaba!26",
+      "admin": false
+    },
+    {
+      "username": "luka",
+      "password": "MovieDemoLuka!26",
+      "admin": false
+    },
+    {
+      "username": "giorgi",
+      "password": "MovieDemoGiorgi!26",
+      "admin": false
+    },
+    {
+      "username": "dato",
+      "password": "MovieDemoDato!26",
+      "admin": false
+    },
+    {
+      "username": "mari",
+      "password": "MovieDemoMari!26",
+      "admin": false
+    }
+  ],
+  "films": [
+    {
+      "title": "Ratatouille",
+      "genre": "Animation",
+      "director": "Brad Bird",
+      "year": 2007,
+      "runtime": 111,
+      "description": "A rat with a talent for cooking tries to become a chef in Paris.",
+      "cover": "posters/ratatouille-still.png",
+      "featured": false,
+      "author": "filmfan",
+      "likes": [
+        "cinemabuff"
+      ],
+      "reviews": [
+        {
+          "author": "cinemabuff",
+          "text": "Let him cook.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Good Will Hunting",
+      "genre": "Drama",
+      "director": "Gus Van Sant",
+      "year": 1997,
+      "runtime": 126,
+      "description": "A young math genius gets a chance to change his life with the help of a therapist.",
+      "cover": "posters/good-will-hunting-still.png",
+      "featured": false,
+      "author": "cinemabuff",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "filmfan",
+          "text": "Bro got therapy before GTA 6.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "cinemabuff"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Dark Knight",
+      "genre": "Action",
+      "director": "Christopher Nolan",
+      "year": 2008,
+      "runtime": 152,
+      "description": "Batman faces a new criminal who wants to throw Gotham into chaos.",
+      "cover": "posters/the-dark-knight-still.png",
+      "featured": false,
+      "author": "filmfan",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "nika",
+          "text": "Bro thinks he's Batman. (He is.)",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fantastic Mr. Fox",
+      "genre": "Animation",
+      "director": "Wes Anderson",
+      "year": 2009,
+      "runtime": 87,
+      "description": "A fox brings trouble to his family when he returns to stealing from local farmers.",
+      "cover": "posters/fantastic-mr-fox-still.png",
+      "featured": false,
+      "author": "cinemabuff",
+      "likes": [
+        "saba"
+      ],
+      "reviews": [
+        {
+          "author": "saba",
+          "text": "Bro is NOT paying rent.",
+          "rating": 4,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Prisoners",
+      "genre": "Thriller",
+      "director": "Denis Villeneuve",
+      "year": 2013,
+      "runtime": 153,
+      "description": "After two girls disappear, a father and a detective pursue different leads.",
+      "cover": "posters/prisoners-still.png",
+      "featured": false,
+      "author": "filmfan",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "luka",
+          "text": "Jake Gyllenhaal carrying the entire group project.",
+          "rating": 4,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Truman Show",
+      "genre": "Drama",
+      "director": "Peter Weir",
+      "year": 1998,
+      "runtime": 103,
+      "description": "Truman begins to suspect that the world he lives in is not what it seems.",
+      "cover": "posters/the-truman-show-still.png",
+      "featured": false,
+      "author": "cinemabuff",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "giorgi",
+          "text": "Bro found out he was the main character fr.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Inception",
+      "genre": "Sci-fi",
+      "director": "Christopher Nolan",
+      "year": 2010,
+      "runtime": 148,
+      "description": "A thief who can enter dreams is hired to plant an idea in someone else's mind.",
+      "cover": "posters/inception-still.png",
+      "featured": false,
+      "author": "filmfan",
+      "likes": [
+        "dato"
+      ],
+      "reviews": [
+        {
+          "author": "dato",
+          "text": "Me after a 20 minute nap.",
+          "rating": 4,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Parasite",
+      "genre": "Thriller",
+      "director": "Bong Joon-ho",
+      "year": 2019,
+      "runtime": 132,
+      "description": "An unemployed family gets involved in the life of a wealthy household.",
+      "cover": "posters/parasite-still.png",
+      "featured": false,
+      "author": "cinemabuff",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "mari",
+          "text": "The plot twist sent me to the shadow realm.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Whiplash",
+      "genre": "Drama",
+      "director": "Damien Chazelle",
+      "year": 2014,
+      "runtime": 106,
+      "description": "A jazz drummer pushes himself to extremes under a demanding music teacher.",
+      "cover": "posters/whiplash-still.png",
+      "featured": false,
+      "author": "filmfan",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "cinemabuff",
+          "text": "Bro was NOT on tempo.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Interstellar",
+      "genre": "Sci-fi",
+      "director": "Christopher Nolan",
+      "year": 2014,
+      "runtime": 169,
+      "description": "A former pilot joins a mission to find a new home for humanity.",
+      "cover": "posters/interstellar-still.jpg",
+      "featured": false,
+      "author": "cinemabuff",
+      "likes": [
+        "filmfan"
+      ],
+      "reviews": [
+        {
+          "author": "filmfan",
+          "text": "Absolute cinema.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "cinemabuff"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Breaking the Waves",
+      "genre": "Drama",
+      "director": "Lars von Trier",
+      "year": 1996,
+      "runtime": 159,
+      "description": "A young woman in a remote Scottish community struggles after her husband is injured.",
+      "cover": "posters/breaking-the-waves-still.png",
+      "featured": false,
+      "author": "filmfan",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "nika",
+          "text": "Me when I choose a comfort movie and lose the will to speak.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Melancholia",
+      "genre": "Drama",
+      "director": "Lars von Trier",
+      "year": 2011,
+      "runtime": 135,
+      "description": "Two sisters face the end of the world as a rogue planet approaches Earth.",
+      "cover": "posters/melancholia-still.png",
+      "featured": false,
+      "author": "cinemabuff",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "saba",
+          "text": "Me after one minor inconvenience.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Blue Velvet",
+      "genre": "Mystery",
+      "director": "David Lynch",
+      "year": 1986,
+      "runtime": 120,
+      "description": "A college student finds a severed ear and uncovers a sinister side to his small town.",
+      "cover": "posters/blue-velvet-still.png",
+      "featured": false,
+      "author": "filmfan",
+      "likes": [
+        "luka"
+      ],
+      "reviews": [
+        {
+          "author": "luka",
+          "text": "Bro should've minded his business.",
+          "rating": 4,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mulholland Drive",
+      "genre": "Mystery",
+      "director": "David Lynch",
+      "year": 2001,
+      "runtime": 147,
+      "description": "An aspiring actress helps a woman with amnesia in Los Angeles.",
+      "cover": "posters/mulholland-drive-still.png",
+      "featured": false,
+      "author": "cinemabuff",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "giorgi",
+          "text": "Me explaining the plot after watching it three times: trust me bro.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Solaris",
+      "genre": "Sci-fi",
+      "director": "Andrei Tarkovsky",
+      "year": 1972,
+      "runtime": 167,
+      "description": "A psychologist investigates strange events on a space station orbiting a mysterious planet.",
+      "cover": "posters/solaris-still.png",
+      "featured": false,
+      "author": "filmfan",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "dato",
+          "text": "Bro went to space and still couldn't escape the situationship.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Stalker",
+      "genre": "Sci-fi",
+      "director": "Andrei Tarkovsky",
+      "year": 1979,
+      "runtime": 162,
+      "description": "A guide leads two men through a forbidden area known as the Zone.",
+      "cover": "posters/stalker-still.png",
+      "featured": false,
+      "author": "cinemabuff",
+      "likes": [
+        "mari"
+      ],
+      "reviews": [
+        {
+          "author": "mari",
+          "text": "Bro entered the Zone without a fast travel point.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Drive",
+      "genre": "Thriller",
+      "director": "Nicolas Winding Refn",
+      "year": 2011,
+      "runtime": 100,
+      "description": "Ryan Gosling plays a stunt driver who moonlights as a getaway driver in Los Angeles.",
+      "cover": "posters/drive-still.png",
+      "featured": false,
+      "author": "filmfan",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "cinemabuff",
+          "text": "Literally me.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "filmfan"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Sopranos",
+      "genre": "Crime",
+      "director": "David Chase",
+      "year": 1999,
+      "runtime": 55,
+      "description": "Tony Soprano tries to balance life as a New Jersey mob boss with his family and therapy.",
+      "cover": "posters/the-sopranos-still.jpg",
+      "featured": false,
+      "author": "cinemabuff",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "filmfan",
+          "text": "Bro never beat the varsity athlete allegations.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "cinemabuff"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "მომდევნო ლექცია 1 კვირის მომდევნო კვირას",
+      "genre": "Horror",
+      "director": "Tato Modrekiladze",
+      "year": 2026,
+      "runtime": 90,
+      "description": "ლექტორი გამუდმებით აუქმებს ლექციებს და სტუდენტს ჰპირდება, რომ მომდევნო კვირის მომდევნო კვირას ჩაუტარებს ლექციას. სტუდენტს ლექცია მაინც არ ეღირსება, ამიტომ კურსს საბოლოოდ ივიწყებს. თუმცა ფინალური პროექტის ატვირთვამდე ერთი დღით ადრე ლექტორი მას დემონის სახით ევლინება.",
+      "cover": "posters/next-lecture-still.jpg",
+      "featured": true,
+      "author": "filmfan",
+      "likes": [
+        "nika"
+      ],
+      "reviews": [
+        {
+          "author": "saba",
+          "text": "პითონის სწავლა მინდოდა, მაგრამ ლექციის ლოდინში რაც ვიცოდი, ისიც დამავიწყდა 😭",
+          "rating": 5,
+          "sticker": "stickers/eric-eric-tao.gif",
+          "likes": [
+            "mari",
+            "giorgi",
+            "dato"
+          ],
+          "replies": [
+            {
+              "author": "dato",
+              "text": "ლექცია რომელ წელსაა ნეტა"
+            }
+          ]
+        },
+        {
+          "author": "luka",
+          "text": "Gta 7 უფრო მალე დაიდროპება ვიდრე პითონის კურსი",
+          "rating": 5,
+          "sticker": "stickers/hugh-jackman-hugh-jackman-eating.mp4",
+          "likes": [
+            "mari",
+            "giorgi",
+            "dato"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "იპოვნე ფინალური პროექტის ლინკი",
+      "genre": "Horror",
+      "director": "Tato Modrekiladze",
+      "year": 2026,
+      "runtime": 180,
+      "description": "ფინალური პროექტის ატვირთვამდე ერთი დღით ადრე სტუდენტი მის ბმულს ეძებს, მაგრამ ვერ პოულობს და პროექტის გაგზავნა ერთი დღის დაგვიანებით უწევს.",
+      "cover": "posters/final-project-still.png",
+      "featured": true,
+      "author": "cinemabuff",
+      "likes": [],
+      "reviews": [
+        {
+          "author": "filmfan",
+          "text": "GTA 7-ის პრეორდერი უფრო ადრე გაიხსნება ვიდრე ლინკი😭🙏",
+          "rating": 5,
+          "sticker": "stickers/unclewaffles-black-girl-smirk.gif",
+          "likes": [
+            "mari",
+            "giorgi",
+            "dato"
+          ],
+          "replies": [
+            {
+              "author": "giorgi",
+              "text": "ძმაო ეს უკვე side quest-ია 😭"
+            }
+          ]
+        },
+        {
+          "author": "nika",
+          "text": "ჯერ ეს უნდა ამოხსნა, ძმაკაც. Drive-ზე წვდომას ასე იოლად ხომ არ გაძლევენ.\n\n**√81 × (7 − 3) + 2³ = ?**\n\nმერე კუბის DLC დახურე, Elden Ring-ში მალენია ცალი ხელით დაამარცხე და Drive-ის ერთჯერადი კოდიც მოგივა. სპამიც ნახე. Gmail-ს ერთი ხელით მალენიას დამარცხება საეჭვოდ ეჩვენება.",
+          "rating": 5,
+          "sticker": "",
+          "likes": [
+            "mari",
+            "giorgi",
+            "dato"
+          ]
+        }
+      ]
+    }
+  ]
+}

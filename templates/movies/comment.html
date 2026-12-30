@@ -1,0 +1,58 @@
+{% load static %}
+{% load review_tags %}
+<article class="comment{% if comment.parent_id %} comment-reply{% endif %}" id="review-{{ comment.pk }}">
+    <a class="comment-avatar" href="{% url 'profile' comment.author.username %}" aria-label="{{ comment.author }}">
+        <span>{{ comment.author.username|first|upper }}</span>
+        {% with avatar=comment.author|avatar_path %}{% if avatar %}<img src="{% static avatar %}" alt="">{% endif %}{% endwith %}
+    </a>
+    <div class="comment-body">
+        <div class="comment-head">
+            <a href="{% url 'profile' comment.author.username %}">@{{ comment.author }}</a>
+            {% if comment.rating %}<span class="score">&#9733; {{ comment.rating }}/5</span>{% endif %}
+        </div>
+        <p>{{ comment.text|review_text }}</p>
+        {% if comment.sticker %}
+            <div class="comment-sticker">
+                {% if comment.sticker_is_image %}
+                    <img src="{% static comment.sticker %}" alt="Reaction" loading="lazy">
+                {% else %}
+                    <video src="{% static comment.sticker %}" muted autoplay loop playsinline preload="auto" aria-label="Reaction"></video>
+                {% endif %}
+            </div>
+        {% endif %}
+        <div class="comment-actions">
+            <span>{{ comment.created_at|date:"j M" }}</span>
+            {% if not comment.parent_id %}
+                {% if user.is_authenticated %}
+                    <details class="reply-box">
+                        <summary>Reply</summary>
+                        <form method="post" action="{% url 'review_reply' comment.pk %}">
+                            {% csrf_token %}
+                            <textarea name="text" rows="2" maxlength="1000" placeholder="Write a reply..." required></textarea>
+                            <button class="reply-send">Post</button>
+                        </form>
+                    </details>
+                {% else %}
+                    <a href="{% url 'login' %}?next={{ request.path|urlencode }}">Reply</a>
+                {% endif %}
+            {% endif %}
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'review_like' comment.pk %}" class="comment-like-form">
+                    {% csrf_token %}
+                    <button type="submit" class="comment-heart{% if comment.pk in liked_review_ids %} active{% endif %}" aria-label="Like comment" aria-pressed="{% if comment.pk in liked_review_ids %}true{% else %}false{% endif %}"><span>{% if comment.pk in liked_review_ids %}&#9829;{% else %}&#9825;{% endif %}</span> {{ comment.likes.count }}</button>
+                </form>
+            {% else %}
+                <a class="comment-heart" href="{% url 'login' %}?next={{ request.path|urlencode }}"><span>&#9825;</span> {{ comment.likes.count }}</a>
+            {% endif %}
+        </div>
+        {% if not comment.parent_id and comment.replies.count %}
+            <details class="comment-thread" open>
+                <summary>View {{ comment.replies.count }} repl{{ comment.replies.count|pluralize:"y,ies" }}</summary>
+                {% for reply in comment.replies.all %}
+                    {% include "movies/comment.html" with comment=reply %}
+                {% endfor %}
+            </details>
+        {% endif %}
+    </div>
+</article>
+

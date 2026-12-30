@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load review_tags %}
+{% load static %}
+
+{% block title %}{{ profile_user.username }} | After Credits{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="page-heading">
+        <div>
+            <div class="profile-avatar comment-avatar">
+                <span>{{ profile_user.username|first|upper }}</span>
+                {% with avatar=profile_user|avatar_path %}
+                    {% if avatar %}<img src="{% static avatar %}" alt="">{% endif %}
+                {% endwith %}
+            </div>
+            <p class="kicker">Member since {{ profile_user.date_joined|date:"M Y" }}</p>
+            <h1>{{ profile_user.username }}</h1>
+            <p class="subheading">{{ movies.count }} films added, {{ reviews.count }} reviews written</p>
+        </div>
+    </div>
+
+    <div class="profile">
+        <section>
+            <h2>Films</h2>
+            {% for movie in movies %}
+                <article class="review">
+                    <h3><a href="{% url 'movie_detail' movie.pk %}">{{ movie.title }}</a></h3>
+                    <p class="muted">{{ movie.release_year }} / {{ movie.genre }}</p>
+                </article>
+            {% empty %}
+                <p class="empty">No films added yet.</p>
+            {% endfor %}
+        </section>
+
+        <section>
+            <h2>Reviews</h2>
+            {% for review in reviews %}
+                <article class="review">
+                    <div class="review-heading">
+                        <a href="{% url 'movie_detail' review.movie.pk %}">{{ review.movie.title }}</a>
+                        {% if review.rating %}<strong>{{ review.rating }}/5</strong>{% else %}<span class="small-text">Reply</span>{% endif %}
+                    </div>
+                    <p>{{ review.text|review_text }}</p>
+                </article>
+            {% empty %}
+                <p class="empty">No reviews yet.</p>
+            {% endfor %}
+        </section>
+    </div>
+</div>
+{% endblock %}
